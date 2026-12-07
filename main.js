@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
-import { GROUPS, PROJECTS, ABOUT, CHIPS } from './data/projects.js';
+import { GROUPS, PROJECTS, ABOUT, CHIPS } from './data/projects.js?v=20261207a';
 
 const COL = { ink: '#08080a', ink2: '#141417', bone: '#ece6da', dim: '#a8a297', accent: '#ff5a1f' };
 const mobile = matchMedia('(max-width: 720px)').matches;
