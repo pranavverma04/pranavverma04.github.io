@@ -31,6 +31,18 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'ipo-radar', group: 'sw', title: 'IPO Radar', img: 'media/ipo-radar.jpg',
+    line: 'Every Indian IPO at a glance: GMP, subscription, allotment chance and profit per lot.',
+    status: 'Live · updates 5× a day', link: 'https://ipo-radar-india.vercel.app',
+    stack: ['JavaScript', 'Node', 'GitHub Actions', 'Vercel', 'Charts'],
+    points: [
+      'Mainboard + SME issues: open, upcoming, awaiting listing and 110+ past listings.',
+      'Retail and HNI allotment chance from live subscription, plus a profit-per-lot calculator.',
+      'A scheduled job pulls IPO data within a 10-call/day free API limit, oldest detail first.',
+      'Company page: profit/loss, IPO money use and risks from web research. Education only, no buy/sell calls.',
+    ],
+  },
+  {
     id: 'northstar', group: 'sw', title: 'Northstar', img: 'media/northstar.jpg',
     line: 'Career copilot: your resume against the job you want, and the path to close the gap.',
     status: 'Open source', link: 'https://github.com/pranavverma04/resume-matcher',
