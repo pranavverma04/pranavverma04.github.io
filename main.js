@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { gsap } from 'gsap';
-import { GROUPS, PROJECTS, ABOUT, CHIPS } from './data/projects.js?v=20261207a';
+import { GROUPS, PROJECTS, ABOUT, CHIPS } from './data/projects.js?v=20261222a';
 
 const COL = { ink: '#08080a', ink2: '#141417', bone: '#ece6da', dim: '#a8a297', accent: '#ff5a1f' };
 const mobile = matchMedia('(max-width: 720px)').matches;
@@ -95,8 +95,6 @@ const ART = {
   car(c, x, y, w, h) {
     const cx = x + w / 2, cy = y + h * 0.56;
     c.strokeStyle = COL.bone; c.lineWidth = 3;
-    // sonar cone
-    for (let i = 1; i <= 4; i++) { c.globalAlpha = 0.9 - i * 0.18; c.strokeStyle = COL.accent; c.beginPath(); c.arc(cx, cy - 120, 40 + i * 34, -Math.PI * 0.75, -Math.PI * 0.25); c.stroke(); }
     c.globalAlpha = 1; c.strokeStyle = COL.bone;
     roundRect(c, cx - 78, cy - 118, 156, 236, 26); c.stroke();
     for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { c.fillStyle = COL.bone; roundRect(c, cx + dx * 92 - 16, cy + dy * 72 - 34, 32, 68, 8); c.fill(); }
@@ -104,8 +102,7 @@ const ART = {
     c.fillStyle = COL.ink2; c.font = '600 15px "IBM Plex Mono"'; c.textAlign = 'center'; c.fillText('ESP32', cx, cy - 11);
     c.strokeStyle = COL.bone; c.lineWidth = 2; c.strokeRect(cx - 50, cy + 24, 100, 40);
     c.fillStyle = COL.bone; c.font = '13px "IBM Plex Mono"'; c.fillText('TB6612', cx, cy + 49);
-    c.beginPath(); c.arc(cx - 22, cy - 106, 11, 0, 7); c.arc(cx + 22, cy - 106, 11, 0, 7); c.stroke();
-    c.textAlign = 'left'; c.fillStyle = COL.accent; c.font = '14px "IBM Plex Mono"'; c.fillText('BRAKE < 25 cm', x + 22, y + 34);
+    c.textAlign = 'left'; c.fillStyle = COL.accent; c.font = '14px "IBM Plex Mono"'; c.fillText('FAILSAFE 400 ms', x + 22, y + 34);
   },
   folddrone(c, x, y, w, h) {
     const cx = x + w / 2, cy = y + h / 2 + 10;

@@ -146,21 +146,18 @@ export const PROJECTS = [
     id: 'rc-car', group: 'hw', title: 'RC Car', img: 'media/rc-car.jpg', video: 'media/rc-car.mp4', fy: 0.3,
     line: 'ESP32 car I drive from my phone over Wi-Fi.',
     status: 'Drives', link: 'https://github.com/pranavverma04/rc-car',
-    stack: ['ESP32', 'FreeRTOS', 'TB6612FNG', 'HC-SR04', 'Kotlin', 'UDP'],
+    stack: ['ESP32', 'C++', 'TB6612FNG', 'Kotlin', 'UDP'],
     flow: [
       ['RC Pilot app', 'UDP :4210', 'ESP32 · Wi-Fi AP', 'PWM', 'TB6612FNG', '', '2 DC motors'],
-      ['HC-SR04', 'distance', 'ESP32', 'slow at 70 cm · brake at 25 cm', 'TB6612FNG'],
+      ['ESP32', 'reply + signal strength', 'RC Pilot app'],
     ],
     bugs: [
       ['Car boot-looped 20+ times and would not drive', 'Weak AA cells browned out the ESP32 when the motors pulled current. Moved to a power bank supply.'],
-      ['Sonar sometimes misses an echo', 'The anti-crash guard holds the last close reading for 600 ms, so one missed echo never means “road clear”.'],
       ['Loose wires on the motor driver', 'Wrote a check sketch that reads each line’s voltage: ~2.95 V wired, 3.06 V+ loose.'],
     ],
     points: [
       'ESP32 DevKit + TB6612 motor driver; the car hosts its own Wi-Fi network.',
-      'Firmware split into FreeRTOS tasks: one reads the sonar, one drives the motors.',
       'RC Pilot: my own Android app (Kotlin + Compose) with sticks, tilt mode and a 400 ms failsafe.',
-      'HC-SR04 anti-crash guard: slows at 70 cm, short-brakes at 25 cm.',
       'Wrote my own pin and wiring check sketches to find bad joints fast.',
     ],
   },
@@ -294,7 +291,7 @@ export const ABOUT = {
   ],
   skills: [
     ['Embedded', 'C / C++, ESP32, Arduino UNO R4, FreeRTOS tasks, PID, I²C, UART, PWM'],
-    ['Parts I have used', 'MPU6050, TB6612FNG, HC-SR04, DFPlayer Mini, SH1106 OLED'],
+    ['Parts I have used', 'MPU6050, TB6612FNG, DFPlayer Mini, SH1106 OLED'],
     ['Debugging', 'Multimeter checks, serial logs, restart counters in flash'],
     ['Also', 'Kotlin (Android apps), JavaScript (web), Python (data)'],
   ],
@@ -316,7 +313,7 @@ export const ME = {
 
 // small tiles that make up the tunnel wall
 export const CHIPS = [
-  'ESP32', 'FreeRTOS', '250 Hz loop', 'PID', 'MPU6050', 'TB6612FNG', 'HC-SR04', 'UDP :4210',
+  'ESP32', 'FreeRTOS', '250 Hz loop', 'PID', 'MPU6050', 'TB6612FNG', 'UDP :4210',
   'DFPlayer Mini', 'SH1106 OLED', 'I²C 0x3C', 'UNO R4', 'RA4M1', 'softAP', '192.168.4.1', 'failsafe 400 ms',
   'X mixer', 'LiPo 1S', 'MT3608', 'DRV8833', 'ESP32-CAM', '1000 µF', 'brownout', 'short brake',
   'UART', 'I²C', 'PWM', 'ADC', 'GPIO', 'ISR', 'vTaskDelayUntil', 'WHO_AM_I 0x68',
