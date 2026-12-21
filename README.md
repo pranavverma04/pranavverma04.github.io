@@ -4,18 +4,18 @@ A light, quiet portfolio. White page, dot grid, one bold headline, and small liv
 
 ## What is on it
 
-- **Hero**: headline, an ASCII-art laptop whose screen plays my RC car video as live text, a duct-tape note about what I'm working on now, and a short bio.
+- **Hero**: headline, a 3D caricature of me that follows the cursor and turns all the way round, a duct-tape note about what I'm working on now, a short intro that decodes from random letters, and an "Open to work" badge.
 - **About**: my photo (black and white), languages, education, location, copy-email button, links.
-- **Capabilities**: five rows that open on hover.
-- **Dotted globe**: a rotating sphere of dots you can drag.
-- **Chat**: "Ask me a question". Set answers matched by keywords. No AI, no server.
-- **Showcases page**: pixel-art folders. Each opens a project page.
+- **Capabilities** (open on hover) and **Vision 2027**.
+- **Dotted planet** with a ring like Saturn. You can drag it.
+- **Chat**: a small open model on Cloudflare Workers AI answers from the facts in `js/data.js` (server code in `worker/`). If it is not available, set answers matched by keywords take over.
+- **Showcases page**: two pixel-art folders, Hardware and Software. Each opens a grid of projects.
 - **Project pages** (`project.html?p=<id>`): chapters fade in as you scroll, a phone / square / browser frame on the right changes its screen (video, photo, wiring diagram or one big number), dots on the right jump between chapters, and the last chapter links to more projects. On phones the chapters stack.
 - Blue cursor dot with a fading trail, magnetic nav links, loading splash, smooth scroll, header that hides on scroll down.
 
 ## Stack
 
-Plain HTML, CSS and JavaScript. GSAP + ScrollTrigger and Lenis from jsDelivr. Fonts from Google Fonts (Montserrat, Inter, Grape Nuts, Permanent Marker). No build step.
+Plain HTML, CSS and JavaScript. GSAP + ScrollTrigger, Three.js and Lenis from jsDelivr. Fonts from Google Fonts (Montserrat, Inter, Grape Nuts, Permanent Marker). No build step.
 
 ## Run
 
