@@ -1,110 +1,153 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pranav Verma — Embedded & Firmware</title>
-<meta name="description" content="Pranav Verma, ECE student at MAIT Delhi: ESP32 cars, drone flight firmware and pocket gadgets. Wiring, firmware and the app that drives them.">
-<meta name="theme-color" content="#08080a">
-<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207a">
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/", "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js" } }</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pranav Verma</title>
+  <meta name="description" content="Pranav Verma: ECE student at MAIT, Delhi. Firmware for things that move, web apps and Android apps.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pranav Verma">
+  <meta property="og:description" content="ECE student at MAIT, Delhi. Firmware for things that move, web apps and Android apps.">
+  <meta property="og:image" content="https://pranavverma04.github.io/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='7' fill='%23343bfc'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&family=Inter:wght@300;400;500;600&family=Montserrat:wght@700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=12">
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+  <div class="splash" aria-hidden="true"><div class="in"><div class="bar">|</div><div class="word">loading</div></div></div>
+  <canvas id="cursor-trail"></canvas>
+  <div id="cursor-dot"></div>
 
-<header class="top">
-  <a class="mark" href="#" data-jump="0" aria-label="Back to start">PV<span>/</span></a>
-  <nav>
-    <button class="btn-ghost" id="openIndex" aria-haspopup="dialog">Index <span class="count">17</span></button>
-    <button class="btn-ghost" id="openAbout" aria-haspopup="dialog">About</button>
-    <a class="btn" href="media/Pranav-Verma-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-  </nav>
-</header>
+  <header class="site-header">
+    <button type="button" class="menu-btn" data-menu-open aria-label="Open menu">
+      <svg viewBox="0 0 20 14" fill="none"><path stroke="#3d3d3d" stroke-linecap="round" stroke-width="2" d="M1 7h18M1 1h18M1 13h18"/></svg>
+    </button>
+    <nav>
+      <a href="showcase.html" data-magnetic><span data-magnetic-target>Showcases</span></a>
+      <a href="#chat" data-magnetic><span data-magnetic-target>Chat</span></a>
+      <a href="#contact" data-magnetic><span data-magnetic-target>Contact</span></a>
+      <a href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener" data-magnetic><span data-magnetic-target>LinkedIn</span></a>
+    </nav>
+    <a href="#top" class="logo" data-magnetic><span data-magnetic-target>Pranav</span></a>
+  </header>
 
-<section class="hero" id="hero">
-  <p class="eyebrow mono"><span class="otw"><i></i>Open to work</span> Embedded · Firmware · MAIT, Delhi</p>
-  <h1>From <span class="hl">breadboard</span><br>to <em>full throttle</em>.</h1>
-  <p class="sub">I’m Pranav, an ECE student who builds <strong>ESP32 cars</strong>, <strong>drone flight code</strong> and <strong>pocket gadgets</strong>: the wiring, the firmware and the phone app that drives them.</p>
-  <div class="hero-links">
-    <a class="btn" href="mailto:pranavverma4851@gmail.com" aria-label="Email Pranav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Email</a>
-    <a class="btn-ghost" href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
-    <a class="btn-ghost" href="https://github.com/pranavverma04" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+  <div class="mobile-menu">
+    <div class="top"><a href="#top" class="logo" data-menu-close><span>Pranav</span></a></div>
+    <nav>
+      <a href="showcase.html" data-menu-close>Showcases</a>
+      <a href="#chat" data-menu-close>Chat</a>
+      <a href="#contact" data-menu-close>Contact</a>
+      <a href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener" data-menu-close>LinkedIn</a>
+    </nav>
+    <button type="button" class="close" data-menu-close>Close</button>
   </div>
-  <p class="hint mono"><span class="ring"></span>Scroll for the journey</p>
-</section>
 
-<aside class="hud" id="hud" aria-live="polite">
-  <p class="hud-no mono" id="hudNo">00</p>
-  <p class="hud-name" id="hudName">Start</p>
-  <p class="hud-line" id="hudLine"></p>
-</aside>
+  <main id="top">
+    <section class="hero">
+      <canvas class="dots" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>I'm Pranav. I build firmware for things that move, web apps and Android apps.</h1>
+      </div>
 
-<nav class="depth" id="depth" aria-label="Sections">
-  <div class="depth-rail"><div class="depth-fill" id="depthFill"></div></div>
-</nav>
+      <div class="stage">
+        <div class="toon" data-model="media/me.glb?v=1">
+          <img src="media/me-caricature.webp?v=3" alt="Caricature of Pranav: curly black hair, black glasses, big coat collar" width="1200" height="1604" fetchpriority="high">
+        </div>
 
-<p class="drag-hint mono" id="dragHint">Drag to look around · click a card</p>
+        <div class="tape-holder" aria-label="Currently designing the new version of this portfolio">
+          <div class="tape">
+            <div class="body"></div>
+            <div class="grain"></div>
+            <div class="fibers"></div>
+            <div class="text"><span>Currently designing</span><span>the new version of</span><span>this portfolio.</span></div>
+          </div>
+        </div>
 
-<section class="end" id="end" aria-label="Contact">
-  <p class="eyebrow mono">Next stop</p>
-  <h2>Your team.<br><em>Let’s build</em> the next one.</h2>
-  <p class="sub"><span class="otw"><i></i>Open to work</span> <strong>Remote embedded / firmware internship</strong>, Winter 2026 or Summer 2027.</p>
-  <div class="end-links">
-    <a class="btn" href="mailto:pranavverma4851@gmail.com">pranavverma4851@gmail.com</a>
-    <a class="btn-ghost" href="media/Pranav-Verma-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
-    <a class="btn-ghost" href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn-ghost" href="https://github.com/pranavverma04" target="_blank" rel="noopener">GitHub ↗</a>
-  </div>
-  <p class="credit mono">Car: based on <a href="https://sketchfab.com/3d-models/lotus-renault-f1-car-free-download-ecc7078c174448539704403be7aa3284" target="_blank" rel="noopener">“Lotus Renault F1 Car”</a> by <a href="https://sketchfab.com/Kane33" target="_blank" rel="noopener">Kanedog</a>, repainted, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
-</section>
+        <div class="bio">
+          <p>When I was a kid I opened our TV remote to see what was inside, and I never really stopped. Now I'm in my 2nd year of Electronics &amp; Communication at MAIT, Delhi, and I write firmware for things that move: an ESP32 car I drive from my phone, a small drone, a pocket OLED handheld. Most of what I know came from things breaking. When they do, I find out why with a multimeter and serial logs, not guesses.</p>
+          <p>The drone is the one I'm proudest of; I built it with my friend Palash. I've also shipped a few web apps with my teams. When I'm not building, I play chess, solve Rubik's cubes, draw, and work with NGOs. Long-term goal: build Ultron. The friendly version.</p>
+          <a class="otw" href="mailto:pranavverma4851@gmail.com?subject=Work%20with%20you"><i aria-hidden="true"></i>Open to work</a>
+        </div>
+      </div>
+    </section>
 
-<div class="spacer" id="spacer"></div>
+    <section class="about" id="contact">
+      <div class="wrap">
+        <div class="grid">
+          <div class="col-me" data-rv>
+            <div class="name">Pranav</div>
+            <div class="portrait">
+              <img src="media/me-face.jpg" alt="Pranav Verma" width="640" height="640">
+            </div>
+            <dl class="facts">
+              <dt>Languages</dt>
+              <dd>-English<br>-Hindi<br>-Dogri</dd>
+              <dt>Education</dt>
+              <dd>B.Tech ECE - MAIT (GGSIPU), Delhi<br>2025–2029</dd>
+              <dt>Location</dt>
+              <dd>Based in Delhi, India.<br>Remote friendly.</dd>
+            </dl>
+            <div class="links">
+              <button type="button" data-copy="pranavverma4851@gmail.com">My Email
+                <svg viewBox="0 0 20 20" fill="none" stroke="#3d3d3d" stroke-width="1.5"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg>
+                <span class="ok"></span>
+              </button>
+              <a href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener">My LinkedIn
+                <svg viewBox="0 0 20 20" fill="none" stroke="#3d3d3d" stroke-width="1.5" stroke-linecap="round"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L10 5"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg>
+              </a>
+              <a href="https://github.com/pranavverma04" target="_blank" rel="noopener">My GitHub
+                <svg viewBox="0 0 20 20" fill="none" stroke="#3d3d3d" stroke-width="1.5" stroke-linecap="round"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5L10 5"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg>
+              </a>
+            </div>
+          </div>
 
-<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
-  <div class="panel-scrim" data-close></div>
-  <article class="panel-card">
-    <button class="panel-x" data-close aria-label="Close">×</button>
-    <div class="panel-media" id="pMedia"></div>
-    <div class="panel-body">
-      <p class="mono panel-meta" id="pMeta"></p>
-      <h3 id="pTitle"></h3>
-      <p class="panel-line" id="pLine"></p>
-      <ul id="pPoints"></ul>
-      <div id="pCase"></div>
-      <p class="chips" id="pStack"></p>
-      <p class="panel-foot"><span class="status mono" id="pStatus"></span><a id="pLink" class="btn" target="_blank" rel="noopener">Open ↗</a></p>
-      <p class="panel-nav"><button class="btn-ghost" id="pPrev">← Prev</button><button class="btn-ghost" id="pNext">Next →</button></p>
-    </div>
-  </article>
-</div>
+          <div class="col-caps" data-rv>
+            <div class="cap-head">Capabilities</div>
+            <ul class="caps"></ul>
+            <div class="globe-box"><canvas id="globe" aria-hidden="true"></canvas></div>
+          </div>
 
-<div class="index" id="index" role="dialog" aria-modal="true" aria-label="All projects" hidden>
-  <div class="index-inner">
-    <header><p class="mono">All projects</p><button class="panel-x" data-close-index aria-label="Close">×</button></header>
-    <div id="indexList"></div>
-  </div>
-</div>
+          <div class="col-right">
+          <div class="col-vision" data-rv>
+            <div class="cap-head">Vision 2027</div>
+            <ul class="vision"></ul>
+          </div>
 
-<div class="index about" id="about" role="dialog" aria-modal="true" aria-label="About Pranav" hidden>
-  <div class="index-inner">
-    <header><p class="mono">About</p><button class="panel-x" data-close-about aria-label="Close">×</button></header>
-    <h2 class="about-h">Pranav Verma. I build the board, the firmware and the app that drives it.</h2>
-    <div id="aboutBody"></div>
-    <p class="about-links">
-      <a class="btn" href="media/Pranav-Verma-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
-      <a class="btn-ghost" href="mailto:pranavverma4851@gmail.com">Email</a>
-      <a class="btn-ghost" href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn-ghost" href="https://github.com/pranavverma04" target="_blank" rel="noopener">GitHub ↗</a>
-    </p>
-  </div>
-</div>
+          <div class="col-chat" id="chat" data-rv>
+            <div class="chat-log" aria-live="polite"></div>
+            <div class="chat-hint">
+              <button type="button">What hardware have you built?</button>
+              <button type="button">What apps have you made?</button>
+              <button type="button">How do I contact you?</button>
+            </div>
+            <form class="chat-form" autocomplete="off">
+              <input type="text" name="q" placeholder="Ask me a question" aria-label="Ask me a question" maxlength="200">
+              <button type="submit">Send</button>
+            </form>
+            <p class="chat-note">A small AI answers from my notes. It can be wrong.</p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<noscript><p class="noscript">This site needs JavaScript for the 3D tunnel. Email: pranavverma4851@gmail.com · github.com/pranavverma04</p></noscript>
-<script type="module" src="main.js?v=20261222a"></script>
+  <footer class="site-footer">
+    <div class="wrap">© <span data-year>2026</span> Pranav Verma / Portfolio. Designed and programmed by Pranav.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="js/face3d.js?v=5"></script>
+  <script src="js/data.js?v=12"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/home.js?v=14"></script>
 </body>
 </html>

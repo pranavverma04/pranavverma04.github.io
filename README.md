@@ -1,66 +1,48 @@
-# Pranav Verma portfolio
+# Pranav Verma — Portfolio v3
 
-My personal portfolio site. Live at https://pranavverma04.github.io
+A light, quiet portfolio. White page, dot grid, one bold headline, and small live details.
 
-## What it does
+## What is on it
 
-- Intro: my name shown as a 3D cloud of dots, with a 3D race car model parked beside it.
-- Scroll to fly through a tunnel of project cards in two groups: 01 Software and 02 Hardware.
-- Click a card to open a panel with details. Hardware projects have a video, a wiring flow and a "problems I hit and fixed" list.
-- Index overlay lists every project. About overlay has facts, skills and results.
-- Depth navigation to jump to a group or to the contact section at the end.
-- Header links: Resume (PDF in `media/`), plus Email, LinkedIn and GitHub buttons in the hero.
-- Reads the "reduce motion" setting.
+- **Hero**: headline, an ASCII-art laptop whose screen plays my RC car video as live text, a duct-tape note about what I'm working on now, and a short bio.
+- **About**: my photo (black and white), languages, education, location, copy-email button, links.
+- **Capabilities**: five rows that open on hover.
+- **Dotted globe**: a rotating sphere of dots you can drag.
+- **Chat**: "Ask me a question". Set answers matched by keywords. No AI, no server.
+- **Showcases page**: pixel-art folders. Each opens a project page.
+- **Project pages** (`project.html?p=<id>`): chapters fade in as you scroll, a phone / square / browser frame on the right changes its screen (video, photo, wiring diagram or one big number), dots on the right jump between chapters, and the last chapter links to more projects. On phones the chapters stack.
+- Blue cursor dot with a fading trail, magnetic nav links, loading splash, smooth scroll, header that hides on scroll down.
 
-## Tech stack
+## Stack
 
-- Plain HTML, CSS and JavaScript (ES modules). No build step, no `package.json`.
-- Three.js 0.160 and GSAP 3.12.5, both loaded from the jsDelivr CDN through an import map in `index.html`.
-- The car is a `.glb` model (`media/car.glb`) loaded with `GLTFLoader`.
-- Google Fonts: Bricolage Grotesque and IBM Plex Mono.
+Plain HTML, CSS and JavaScript. GSAP + ScrollTrigger and Lenis from jsDelivr. Fonts from Google Fonts (Montserrat, Inter, Grape Nuts, Permanent Marker). No build step.
 
-## How to run locally
-
-ES modules and the `.glb` file need a web server, so do not open `index.html` as a file. From this folder:
+## Run
 
 ```
-python3 -m http.server 4700
+python3 -m http.server 4900
 ```
 
-Then open http://127.0.0.1:4700. Any static server and port works. An internet connection is needed for Three.js, GSAP and the fonts.
+Open http://localhost:4900. Serve it over http, not file://, so the video can be read into the ASCII canvas.
 
-## Deploy
-
-GitHub Pages serves the site from the `main` branch of the `pranavverma04.github.io` repo. Push to `main` and Pages updates. The empty `.nojekyll` file tells Pages to serve files as they are.
-
-`index.html` adds a `?v=` tag to `styles.css` and `main.js`. Change it after an edit so browsers load the new files.
-
-## Editing content
-
-All text, links and images for projects live in `data/projects.js`:
-
-- `GROUPS`: the two tunnel sections.
-- `PROJECTS`: cards that show on the site.
-- `ARCHIVE`: projects kept but hidden. Move one into `PROJECTS` to show it again.
-- `ABOUT`, `ME`, `CHIPS`: About overlay and other small text.
-
-Images and videos go in `media/`.
-
-## Folder layout
+## Layout
 
 ```
-index.html         page markup, import map, overlays
-main.js            3D scene, tunnel, cards, car, panels, scroll and input
-styles.css         all styles
-data/projects.js   all project and about content
-media/             screenshots, videos, car.glb, resume PDF, favicon
-.nojekyll          GitHub Pages setting
+index.html        homepage
+showcase.html     project folders
+css/site.css      all styles
+js/data.js        contact links, capabilities, folder list
+js/cases.js       project page text, in chapters
+js/folder.js      pixel folder icon
+js/project.js     project page scroll + device
+js/common.js      splash, cursor, trail, magnetic links, dot grid, smooth scroll
+js/home.js        ASCII laptop, globe, capabilities, chat, reveals
+js/showcase.js    pixel folders
+media/            videos, screenshots, resume
 ```
 
-## Credits
-
-The car is based on a 3D model shared under CC BY 4.0, repainted and with logos removed. The full credit is in `media/car-LICENSE.txt` and in the footer of `index.html`. Keep both if the model stays.
+To change text, edit `js/data.js` and `js/cases.js`. A new project needs an entry in both.
 
 ## Status
 
-Live. A second version is in progress in `../pranav-portfolio-v2` and is not live.
+Built and checked at 1440 px, 1200 px and 390 px. Not hosted yet. v1 is live at pranavverma04.github.io.

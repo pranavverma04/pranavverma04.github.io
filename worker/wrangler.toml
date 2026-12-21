@@ -1,0 +1,12 @@
+name = "pranav-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+# one visitor (IP address) can ask 8 questions a minute
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project. Pranav</title>
+  <meta name="description" content="A project by Pranav Verma.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A project by Pranav Verma">
+  <meta property="og:description" content="ECE student at MAIT, Delhi. Firmware for things that move, web apps and Android apps.">
+  <meta property="og:image" content="https://pranavverma04.github.io/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='7' fill='%23343bfc'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grape+Nuts&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=12">
+</head>
+<body class="case-page">
+  <div class="splash" aria-hidden="true"><div class="in"><div class="bar">|</div><div class="word">loading</div></div></div>
+  <canvas id="cursor-trail"></canvas>
+  <div id="cursor-dot"></div>
+
+  <header class="site-header">
+    <button type="button" class="menu-btn" data-menu-open aria-label="Open menu">
+      <svg viewBox="0 0 20 14" fill="none"><path stroke="#3d3d3d" stroke-linecap="round" stroke-width="2" d="M1 7h18M1 1h18M1 13h18"/></svg>
+    </button>
+    <nav>
+      <a href="showcase.html" class="on" data-magnetic><span data-magnetic-target>Showcases</span></a>
+      <a href="index.html#chat" data-magnetic><span data-magnetic-target>Chat</span></a>
+      <a href="index.html#contact" data-magnetic><span data-magnetic-target>Contact</span></a>
+      <a href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener" data-magnetic><span data-magnetic-target>LinkedIn</span></a>
+    </nav>
+    <a href="index.html" class="logo" data-magnetic><span data-magnetic-target>Pranav</span></a>
+  </header>
+
+  <div class="mobile-menu">
+    <div class="top"><a href="index.html" class="logo" data-menu-close><span>Pranav</span></a></div>
+    <nav>
+      <a href="showcase.html" data-menu-close>Showcases</a>
+      <a href="index.html#chat" data-menu-close>Chat</a>
+      <a href="index.html#contact" data-menu-close>Contact</a>
+      <a href="https://www.linkedin.com/in/pranav-verma-2b1330433/" target="_blank" rel="noopener" data-menu-close>LinkedIn</a>
+    </nav>
+    <button type="button" class="close" data-menu-close>Close</button>
+  </div>
+
+  <a href="showcase.html" class="back-btn">← Showcases</a>
+
+  <main class="case">
+    <div class="case-track"></div>
+    <div class="case-stage">
+      <div class="case-sections"></div>
+      <div class="device-wrap"><div class="device"></div></div>
+      <nav class="case-dots" aria-label="Chapters"></nav>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="js/data.js?v=12"></script>
+  <script src="js/cases.js?v=12"></script>
+  <script src="js/folder.js?v=3"></script>
+  <script src="js/project.js?v=3"></script>
+  <script src="js/common.js?v=2"></script>
+</body>
+</html>
