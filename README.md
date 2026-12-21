@@ -20,10 +20,10 @@ Plain HTML, CSS and JavaScript. GSAP + ScrollTrigger, Three.js and Lenis from js
 ## Run
 
 ```
-python3 -m http.server 4900
+python3 -m http.server 4910
 ```
 
-Open http://localhost:4900. Serve it over http, not file://, so the video can be read into the ASCII canvas.
+Open http://localhost:4910. Serve it over http, not file://, so the 3D model can load.
 
 ## Layout
 
@@ -36,8 +36,10 @@ js/cases.js       project page text, in chapters
 js/folder.js      pixel folder icon
 js/project.js     project page scroll + device
 js/common.js      splash, cursor, trail, magnetic links, dot grid, smooth scroll
-js/home.js        ASCII laptop, globe, capabilities, chat, reveals
+js/face3d.js      3D caricature
+js/home.js        planet, capabilities, chat, reveals
 js/showcase.js    pixel folders
+worker/           chat server (Cloudflare)
 media/            videos, screenshots, resume
 ```
 
@@ -45,4 +47,4 @@ To change text, edit `js/data.js` and `js/cases.js`. A new project needs an entr
 
 ## Status
 
-Built and checked at 1440 px, 1200 px and 390 px. Not hosted yet. v1 is live at pranavverma04.github.io.
+Built and checked at 1440 px, 1200 px and 390 px. Live at https://pranavverma04.github.io. The first version is kept in the `v1` branch there.
